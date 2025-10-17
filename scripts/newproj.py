@@ -170,7 +170,10 @@ def create_project(name: str, user: str):
 
     # 7. Push to remote
     print(f"\n{Color.BOLD}[7/7] Pushing to GitHub...{Color.RESET}")
-    run('git push -u origin main', cwd=proj_dir)
+    # Get the current branch name
+    result = run('git branch --show-current', cwd=proj_dir, check=False)
+    branch = result.stdout.strip() or 'master'
+    run(f'git push -u origin {branch}', cwd=proj_dir)
 
     # Success message
     print(f"\n{Color.GREEN}{Color.BOLD}✓ Project created successfully!{Color.RESET}\n")
